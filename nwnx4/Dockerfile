@@ -43,8 +43,9 @@ ENV DISPLAY=":0"
 ENV WINEDLLPATH="/usr/lib/wine"
 ENV STAGING_SHARED_MEMORY=1
 
+# dotnet48: required for AuroraServerNWScript
 RUN wineboot --init \
-    && xvfb-run -a winetricks -q corefonts vcrun2015
+    && xvfb-run -a winetricks -q corefonts vcrun2015 dotnet48
 
 RUN rm -rf /tmp/*
 
